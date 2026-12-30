@@ -5,7 +5,7 @@ import { globalIgnores } from "eslint/config";
 const eslintConfig = [
   ...nextVitals,
   ...nextTypescript,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", ".next-test/**", "out/**", "build/**", "next-env.d.ts"]),
 ];
 
 export default eslintConfig;

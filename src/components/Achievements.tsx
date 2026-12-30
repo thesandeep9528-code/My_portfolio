@@ -1,8 +1,9 @@
-import { Award, BadgeCheck, Briefcase, GraduationCap } from "lucide-react";
+import { Award, BadgeCheck, Briefcase, GraduationCap, MapPin } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { awards, certifications, experience, profile } from "@/lib/content";
+import { awards, certifications, experience, journey, profile } from "@/lib/content";
 
 export function Achievements() {
   return (
@@ -29,7 +30,7 @@ export function Achievements() {
               </div>
               <div className="flex justify-between gap-4 border-t border-white/8 pt-3">
                 <dt className="text-gray-500">CGPA</dt>
-                <dd className="text-right text-gray-300">Not listed yet</dd>
+                <dd className="text-right text-cyan-300">{profile.cgpa}</dd>
               </div>
             </dl>
           </article>
@@ -60,6 +61,23 @@ export function Achievements() {
           empty="No award has been added."
           items={awards.map((item) => ({ title: item.title, detail: item.detail }))}
         />
+      </div>
+      <div className="mt-16">
+        <div className="flex items-center gap-3">
+          <MapPin size={20} className="text-cyan-300" />
+          <h3 className="text-2xl font-bold">Journey checkpoints</h3>
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {journey.map((step, index) => (
+            <Reveal key={step.title} delay={(index % 3) * .06}>
+              <Link href={`/#checkpoint-${index + 1}`} className="checkpoint-shine">
+                <span className="checkpoint-number">{String(index + 1).padStart(2, "0")}</span>
+                <span>{step.title}</span>
+                <span className="checkpoint-spark" aria-hidden>✦</span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -32,13 +32,14 @@ export function Journey() {
           {journey.map((step, index) => (
             <motion.li
               key={step.title}
+              id={`checkpoint-${index + 1}`}
               initial={reduce ? false : { opacity: 0, x: index % 2 ? -36 : 36, y: 12 }}
               whileInView={{ opacity: 1, x: 0, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               className={`relative md:flex ${index % 2 ? "md:justify-start" : "md:justify-end"}`}
             >
-              <span className="absolute -left-8 top-7 h-3.5 w-3.5 rounded-full border border-cyan-200/70 bg-[#06b6d4] shadow-[0_0_16px_rgba(34,211,238,0.65)] md:left-1/2 md:-translate-x-1/2" />
+              <span className="journey-marker absolute -left-8 top-7 h-3.5 w-3.5 rounded-full border border-cyan-200/70 bg-[#06b6d4] shadow-[0_0_16px_rgba(34,211,238,0.65)] md:left-1/2 md:-translate-x-1/2" />
               <article className="journey-card glass w-full rounded-2xl p-6 sm:p-7 md:w-[calc(50%-2.5rem)]">
                 <p className="font-mono text-xs text-gray-500">0{index + 1}</p>
                 <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">{step.title}</h3>

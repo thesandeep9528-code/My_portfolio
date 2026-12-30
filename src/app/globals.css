@@ -491,3 +491,59 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .portrait-frame { animation: none; }
 }
+
+.checkpoint-shine {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  min-height: 72px;
+  overflow: hidden;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(139, 92, 246, .24);
+  border-radius: 16px;
+  background: rgba(15, 17, 28, .8);
+  color: #e5e7eb;
+  font-weight: 600;
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+.checkpoint-shine::before, .journey-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(165, 180, 252, .12) 48%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .85s cubic-bezier(.16, 1, .3, 1);
+}
+.journey-card { position: relative; overflow: hidden; }
+.checkpoint-shine:hover, .checkpoint-shine:focus-visible {
+  border-color: rgba(103, 232, 249, .5);
+  box-shadow: 0 0 25px rgba(6, 182, 212, .13);
+  transform: translateY(-3px);
+}
+.checkpoint-shine:hover::before, .checkpoint-shine:focus-visible::before, .journey-card:hover::before {
+  transform: translateX(120%);
+}
+.checkpoint-number {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, .15);
+  border: 1px solid rgba(167, 139, 250, .35);
+  font: 12px var(--font-jetbrains);
+  color: #c4b5fd;
+}
+.checkpoint-spark { margin-left: auto; color: #67e8f9; opacity: .65; }
+.journey-marker { animation: checkpoint-glow 3s ease-in-out infinite; }
+@keyframes checkpoint-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(34, 211, 238, .45); }
+  50% { box-shadow: 0 0 20px rgba(34, 211, 238, .85), 0 0 0 5px rgba(34, 211, 238, .08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-marker { animation: none; }
+  .checkpoint-shine, .checkpoint-shine::before, .journey-card::before { transition: none; }
+}

@@ -17,11 +17,12 @@ export const profile = {
   headline: "Building Intelligent Solutions with Generative AI.",
   intro:
     "I am a B.Tech Computer Science and IT student. I started with programming and Python, trained my thinking through DSA, and now build practical Generative AI applications.",
-  github: "",
-  linkedin: "",
-  email: "",
+  github: "https://github.com/thesandeep9528-code",
+  linkedin: "https://www.linkedin.com/in/sandeep-kumar-488581423/",
+  email: "thesandeep9528@gmail.com",
   resume: "",
-  college: "",
+  college: "Rajkiya Engineering College, Azamgarh",
+  cgpa: "8.4",
 };
 
 export type NavItem = { id: string; label: string };
