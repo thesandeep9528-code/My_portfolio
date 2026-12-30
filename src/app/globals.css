@@ -691,3 +691,32 @@ button {
 
 .dsa-bar { height: 5px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.08); }
 .dsa-bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #8b5cf6, #06b6d4); }
+
+/* Keep recognition cards compact within the wider portfolio layout. */
+#achievements { padding-top: 4rem; padding-bottom: 4rem; }
+#achievements .section-intro { margin-bottom: 0; }
+#achievements .section-title { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.12; }
+#achievements .section-intro > p:last-child { margin-top: .75rem; font-size: 1rem; }
+#achievements .award-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.35rem;
+  border-radius: 16px;
+}
+#achievements .award-emblem { width: 40px; height: 40px; border-radius: 12px; }
+#achievements .award-emblem svg { width: 21px; height: 21px; }
+#achievements .award-position {
+  margin-top: .9rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+#achievements .award-position span { font-size: .8em; }
+#achievements .award-card h3 { margin-top: .5rem; font-size: 1.2rem; line-height: 1.35; }
+#achievements .award-card p:not(.award-position) { margin-top: .6rem; font-size: .9rem; line-height: 1.55; }
+#achievements .award-card > div:last-child { margin-top: auto; padding-top: 1rem; }
+#achievements .award-card .btn-quiet { padding: .5rem .75rem; font-size: .75rem; }
+#achievements .mt-14 { margin-top: 2rem; }
+@media (min-width: 1024px) {
+  #achievements .mt-14 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
