@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Ambient } from "@/components/Ambient";
 import { CursorGlow } from "@/components/CursorGlow";
+import { InteractionEffects } from "@/components/InteractionEffects";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { ProgressRail } from "@/components/ProgressRail";
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <Ambient />
         <CursorGlow />
+        <InteractionEffects />
         <Navbar />
         <ProgressRail />
         {children}

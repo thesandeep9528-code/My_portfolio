@@ -331,3 +331,77 @@ button {
     transition: none !important;
   }
 }
+
+.portrait-halo,
+.portrait-pulse {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.portrait-halo {
+  background: conic-gradient(from 0deg, transparent 20%, #a855f7 35%, transparent 48%, #06b6d4 75%, transparent 90%);
+  mask-image: radial-gradient(circle, transparent 68%, black 70%, black 71%, transparent 73%);
+  animation: portrait-rotate 12s linear infinite;
+}
+
+.portrait-pulse {
+  border: 1px solid rgba(168, 85, 247, .55);
+  animation: portrait-pulse 3s ease-out infinite;
+}
+
+.portrait-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 40%, rgba(103, 232, 249, .22) 49%, transparent 52%);
+  animation: portrait-scan 6s ease-in-out infinite;
+}
+
+.interaction-ripple {
+  position: fixed;
+  z-index: 90;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border: 1px solid #67e8f9;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: click-ripple .65s ease-out forwards;
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(400px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(139, 92, 246, .13), transparent 70%);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.project-card:hover::before { opacity: 1; }
+
+@keyframes portrait-rotate { to { transform: rotate(360deg); } }
+@keyframes portrait-pulse {
+  0% { transform: scale(.72); opacity: .8; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+@keyframes portrait-scan {
+  0%, 55% { transform: translateY(-100%); opacity: 0; }
+  60% { opacity: 1; }
+  85% { transform: translateY(100%); opacity: 0; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+@keyframes click-ripple {
+  from { transform: scale(.5); opacity: .8; }
+  to { transform: scale(4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-halo, .portrait-pulse, .portrait-scan, .interaction-ripple {
+    animation: none;
+    display: none;
+  }
+}

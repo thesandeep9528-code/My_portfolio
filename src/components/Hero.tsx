@@ -158,6 +158,8 @@ function Orbit({ reduce }: { reduce: boolean }) {
       }}
       style={{ transition: "transform 0.45s ease" }}
     >
+      <div aria-hidden className="portrait-halo" />
+      <div aria-hidden className="portrait-pulse" />
       <div
         className={`absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-cyan-300/30 sm:h-48 sm:w-48 ${reduce ? "" : "orbit-spin"}`}
       />
@@ -171,6 +173,7 @@ function Orbit({ reduce }: { reduce: boolean }) {
             priority
             className="object-cover object-[50%_35%]"
           />
+          <span aria-hidden className="portrait-scan" />
         </div>
       </div>
       {satellites.map((node) => (
