@@ -119,8 +119,8 @@ export const projects: Project[] = [
     description:
       "Edusarthi AI applies retrieval-augmented generation to college notices. The system uses the ChatGPT API together with ChromaDB so notices can be retrieved and answered in context.",
     stack: ["RAG", "ChatGPT API", "ChromaDB"],
-    github: "",
-    live: "",
+    github: "https://github.com/thesandeep9528-code/Pdf-RAG-project",
+    live: "https://pdf-rag-project-esopyklerxexjq5luzrappq.streamlit.app/",
   },
   {
     slug: "code-reviewer-ai",
@@ -141,8 +141,8 @@ export const projects: Project[] = [
     description:
       "InsightDB is a text-to-SQL copilot. It turns a natural-language question into a way to interact with a database, so the person asking does not have to write the query by hand.",
     stack: ["Text-to-SQL", "Natural language", "Databases"],
-    github: "",
-    live: "",
+    github: "https://github.com/thesandeep9528-code/text---sql_query",
+    live: "https://text---sqlquery-bkbhr8zxp35akkrhja4mgq.streamlit.app/",
   },
   {
     slug: "mocksarthi",
@@ -152,8 +152,8 @@ export const projects: Project[] = [
     description:
       "MockSarthi is an AI interview coach. It supports text, voice, and video interview experiences, and it adjusts difficulty as the session progresses.",
     stack: ["Text", "Voice", "Video", "Adaptive difficulty"],
-    github: "",
-    live: "",
+    github: "https://github.com/thesandeep9528-code/MockSarthi",
+    live: "https://dist-seven-snowy-18.vercel.app/login",
   },
   {
     slug: "multi-agent-mcp",
