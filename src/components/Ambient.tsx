@@ -1,0 +1,22 @@
+"use client";
+
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+
+export function Ambient() {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const y1 = useTransform(scrollY, [0, 1200], [0, reduce ? 0 : 140]);
+  const y2 = useTransform(scrollY, [0, 1200], [0, reduce ? 0 : -90]);
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
+      <div className="absolute inset-0 bg-[#050508]" />
+      <div className="stars absolute inset-0 opacity-80" />
+      <div className="grid-fade absolute inset-0" />
+      <motion.div style={{ y: y1 }} className="orb animate-drift -left-40 -top-32 h-[34rem] w-[34rem] bg-[radial-gradient(circle,rgba(139,92,246,0.42),transparent_68%)]" />
+      <motion.div style={{ y: y2 }} className="orb animate-drift-delayed -bottom-48 -right-36 h-[36rem] w-[36rem] bg-[radial-gradient(circle,rgba(6,182,212,0.32),transparent_68%)]" />
+      <div className="orb left-1/2 top-[38%] h-72 w-72 -translate-x-1/2 bg-[radial-gradient(circle,rgba(88,28,135,0.18),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(5,5,8,0.72)_100%)]" />
+    </div>
+  );
+}
