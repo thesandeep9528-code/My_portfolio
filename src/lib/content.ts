@@ -155,7 +155,7 @@ export const projects: Project[] = [
   },
   {
     slug: "multi-agent-mcp",
-    name: "Multi-Agent MCP Project",
+    name: "Multi-Agent MCP System",
     summary:
       "A multi-agent AI system integrating MCP tools and coordinated workflows.",
     description:

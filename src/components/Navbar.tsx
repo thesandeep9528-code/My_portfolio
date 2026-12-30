@@ -33,9 +33,10 @@ export function Navbar() {
         }`}
       >
         <Link href="/#hero" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-500 text-sm font-bold text-white">
+          <span className="hidden h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-500 text-sm font-bold text-white sm:grid">
             SK
           </span>
+          <span className="text-base font-bold tracking-wide sm:hidden">SANDEEP<span className="text-violet-300">.DEV</span></span>
           <span className="hidden text-sm font-semibold tracking-wide sm:block">Sandeep Kumar</span>
         </Link>
 
@@ -52,7 +53,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link href="/#contact" className="btn-primary hidden !px-4 !py-2.5 !text-sm sm:inline-flex">
+          <Link href="/#contact" className="btn-primary hidden !px-4 !py-2.5 !text-sm lg:inline-flex">
             Let&apos;s Connect
           </Link>
           <button

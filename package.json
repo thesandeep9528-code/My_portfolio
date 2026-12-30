@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/outfit": "^6.0.0",
     "framer-motion": "^12.23.26",
     "lucide-react": "^0.562.0",
     "next": "^16.1.1",
@@ -16,13 +19,14 @@
     "react-dom": "^19.2.3"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^24.10.4",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
-    "@eslint/eslintrc": "^3.3.1",
     "eslint": "^9.39.2",
     "eslint-config-next": "^16.1.1",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3"
   }

@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/jetbrains-mono";
 import { Ambient } from "@/components/Ambient";
 import { CursorGlow } from "@/components/CursorGlow";
 import { InteractionEffects } from "@/components/InteractionEffects";
@@ -35,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
         <Ambient />
         <CursorGlow />

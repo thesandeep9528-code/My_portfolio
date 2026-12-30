@@ -2,6 +2,14 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
+const starField = Array.from({ length: 95 }, (_, index) => {
+  const x = ((index * 73.137 + 13) % 100).toFixed(2);
+  const y = ((index * 41.719 + 7) % 100).toFixed(2);
+  const size = index % 7 === 0 ? 2.2 : 1.2;
+  const color = index % 4 === 0 ? "6,182,212" : "139,92,246";
+  return `radial-gradient(${size}px ${size}px at ${x}% ${y}%, rgba(${color},.65), transparent)`;
+}).join(",");
+
 export function Ambient() {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
@@ -11,7 +19,7 @@ export function Ambient() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden>
       <div className="absolute inset-0 bg-[#050508]" />
-      <div className="stars absolute inset-0 opacity-80" />
+      <motion.div className="absolute inset-0 opacity-75" style={{ backgroundImage: starField, y: y2 }} />
       <div className="grid-fade absolute inset-0" />
       <motion.div style={{ y: y1 }} className="orb animate-drift -left-40 -top-32 h-[34rem] w-[34rem] bg-[radial-gradient(circle,rgba(139,92,246,0.42),transparent_68%)]" />
       <motion.div style={{ y: y2 }} className="orb animate-drift-delayed -bottom-48 -right-36 h-[36rem] w-[36rem] bg-[radial-gradient(circle,rgba(6,182,212,0.32),transparent_68%)]" />

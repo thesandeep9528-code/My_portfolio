@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
+import { pathWords, profile } from "@/lib/content";
 
 const marks = [
   { label: "Foundations", detail: "Programming and Python, learned from the start." },
@@ -21,6 +22,7 @@ export function About() {
       <div className="mt-14 grid items-start gap-8 lg:grid-cols-[1.3fr_0.7fr]">
         <Reveal>
           <div className="space-y-5 text-base leading-8 text-gray-300 sm:text-[1.05rem]">
+            <p>{profile.intro}</p>
             <p>
               I am a B.Tech student in Computer Science and Information Technology. I did not begin with models. I began by learning how to program, and Python became the language I trusted while that foundation was still forming.
             </p>
@@ -50,6 +52,9 @@ export function About() {
                 </li>
               ))}
             </ol>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {pathWords.map((word) => <span key={word} className="chip">{word}</span>)}
+            </div>
             <Link href="/#journey" className="mt-6 inline-flex text-sm font-semibold text-cyan-300 hover:text-cyan-200">
               Read the full timeline →
             </Link>

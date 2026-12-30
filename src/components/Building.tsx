@@ -20,7 +20,7 @@ export function Building() {
         <Reveal>
           <p className="eyebrow">Currently building</p>
           <h2 className="section-title mt-3 text-4xl font-extrabold tracking-[-0.04em] sm:text-6xl">
-            Multi-Agent MCP Project
+            Multi-Agent MCP System
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
             The latest focus is a multi-agent AI system. It integrates MCP tools and coordinates how those agents work together. This is the edge of the journey — still being explored, and already the project I want people to look at next.
