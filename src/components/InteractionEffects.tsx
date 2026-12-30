@@ -20,7 +20,7 @@ export function InteractionEffects() {
     };
     const onMove = (event: PointerEvent) => {
       if (reduced.matches || event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
-      const card = event.target.closest<HTMLElement>(".project-card");
+      const card = event.target.closest<HTMLElement>(".project-card, .journey-card");
       if (!card) return;
       const bounds = card.getBoundingClientRect();
       card.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);

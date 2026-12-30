@@ -794,3 +794,41 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .orbit-ring, .orbit-planet { animation: none; }
 }
+
+#journey .journey-track li { --journey-accent: #22d3ee; --journey-rgb: 34, 211, 238; }
+#journey .journey-track li:nth-child(even) { --journey-accent: #c4b5fd; --journey-rgb: 167, 139, 250; }
+#journey .journey-card {
+  isolation: isolate;
+  background: linear-gradient(135deg, rgba(22, 29, 48, .9), rgba(10, 13, 25, .84));
+  border: 1px solid rgba(var(--journey-rgb), .34);
+  border-left: 3px solid var(--journey-accent);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255, 255, 255, .06);
+  transition: border-color .3s ease, box-shadow .35s ease, transform .35s ease;
+}
+#journey .journey-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(var(--journey-rgb), .22), transparent 72%);
+  transition: opacity .3s ease;
+}
+#journey .journey-card:hover, #journey .journey-card:focus-within {
+  border-color: var(--journey-accent);
+  box-shadow: 0 10px 36px rgba(var(--journey-rgb), .17), inset 0 0 24px rgba(var(--journey-rgb), .06);
+}
+#journey .journey-card:hover::after, #journey .journey-card:focus-within::after { opacity: 1; }
+#journey .journey-card > p:first-child { color: var(--journey-accent); }
+#journey .journey-card h3 { color: #f8fafc; }
+#journey .journey-card > p:not(:first-child) { color: #cbd5e1; }
+#journey .journey-marker {
+  background: var(--journey-accent);
+  border-color: var(--journey-accent);
+  box-shadow: 0 0 16px rgba(var(--journey-rgb), .7);
+}
+@media (prefers-reduced-motion: reduce) {
+  #journey .journey-card, #journey .journey-card::after { transition: none; }
+}
