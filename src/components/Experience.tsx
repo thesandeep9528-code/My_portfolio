@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, ChartNoAxesCombined, Code2 } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, ChartNoAxesCombined, Code2 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { experience } from "@/lib/content";
@@ -24,6 +24,9 @@ export function Experience() {
                 <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed text-gray-400">
                   {entry.points.map(point => <li key={point}>{point}</li>)}
                 </ul>
+                {entry.link && <a className="btn-quiet mt-5" href={entry.link} target="_blank" rel="noreferrer">
+                  View dashboard <ArrowUpRight size={15} />
+                </a>}
               </article>
             </Reveal>
           );

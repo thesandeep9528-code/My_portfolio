@@ -204,7 +204,7 @@ export const journey = [
 ];
 
 export type Certification = { title: string; issuer: string; year: string };
-export type Experience = { role: string; org: string; type: string; period?: string; points: string[] };
+export type Experience = { role: string; org: string; type: string; period?: string; points: string[]; link?: string };
 export type Award = { title: string; position: string; detail: string; certificate?: string; repo?: string };
 
 /** Add real entries only. Empty arrays render as open slots, not invented honors. */
@@ -227,6 +227,7 @@ export const experience: Experience[] = [
     role: "Data Analytics & Dashboard Development",
     org: "VVDN Technologies – Dashboard Project",
     type: "Project-based Work",
+    link: "https://clean-floralwhite-sparrow-33.hostingersite.com/",
     points: [
       "Prepared an Excel-based business intelligence dashboard for VVDN-related PCBA manufacturing company research.",
       "Collected, organized and structured company-level data.",
