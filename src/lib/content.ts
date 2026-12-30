@@ -250,7 +250,36 @@ export const awards: Award[] = [
     detail: "Our team secured 2nd position in the college-level AI Hackathon.",
     repo: "https://github.com/thesandeep9528-code/HACKATOBER",
   },
+  {
+    position: "Grand Finalist",
+    title: "SHUBHSASTRA AI Hackathon",
+    detail: "Grand finalist at the SHUBHSASTRA AI Hackathon with SmartMed.",
+    repo: "https://github.com/thesandeep9528-code/SmartMed-Project-new",
+  },
 ];
+
+// Public TakeUForward profile snapshot. Update when the profile changes.
+export const dsaProfile = {
+  url: "https://takeuforward.org/profile/sandeepkumar123",
+  solved: 83,
+  total: 1481,
+  contributions: 105,
+  activeDays: 19,
+  bestStreak: 5,
+  badges: 1,
+  levels: [
+    { name: "Basic", solved: 50, total: 300 },
+    { name: "Core", solved: 33, total: 863 },
+    { name: "Pro", solved: 0, total: 316 },
+  ],
+  topics: [
+    { name: "Arrays", solved: 24 },
+    { name: "Pattern Printing", solved: 22 },
+    { name: "Mathematics", solved: 13 },
+    { name: "Recursion & Backtracking", solved: 10 },
+    { name: "Strings", solved: 10 },
+  ],
+};
 
 export const pathWords = [
   "Python & programming",

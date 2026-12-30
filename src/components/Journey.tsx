@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
+import { DsaProgress } from "@/components/DsaProgress";
 import { journey } from "@/lib/content";
 
 export function Journey() {
@@ -44,6 +45,7 @@ export function Journey() {
                 <p className="font-mono text-xs text-gray-500">0{index + 1}</p>
                 <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">{step.title}</h3>
                 <p className="mt-3 max-w-3xl leading-relaxed text-gray-400">{step.text}</p>
+                {step.title === "DSA and problem-solving" && <DsaProgress />}
               </article>
             </motion.li>
           ))}
