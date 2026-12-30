@@ -17,7 +17,7 @@ export function Projects() {
       <div className="mt-14 space-y-5">
         {projects.map((project, index) => (
           <Reveal key={project.slug} delay={index * 0.04}>
-            <article className="project-card glass relative rounded-3xl p-6 pl-7 sm:p-8 sm:pl-9">
+            <article className={`project-card glass relative rounded-2xl p-6 sm:p-9 ${index % 2 ? "project-violet" : ""}`}>
               <span className="pointer-events-none absolute bottom-6 left-0 top-6 w-px bg-gradient-to-b from-violet-400 to-cyan-300" />
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
@@ -32,14 +32,23 @@ export function Projects() {
                   <ArrowUpRight size={16} />
                 </Link>
               </div>
-              <p className="mt-4 max-w-3xl leading-relaxed text-gray-400">{project.summary}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
+              <p className="mt-4 leading-relaxed text-gray-400">{project.summary}</p>
+              <div className="project-details-grid mt-6 grid gap-6 border-t border-white/10 pt-6 md:grid-cols-2">
+              <div>
+              <p className="project-label">Project overview</p>
+              <p className="mt-2 text-sm leading-relaxed text-gray-400">{project.description}</p>
+              </div>
+              <div>
+              <p className="project-label">Technology stack</p>
+              <ul className="mt-3 flex flex-wrap gap-2">
                 {project.stack.map((item) => (
                   <li key={item} className="chip">
                     {item}
                   </li>
                 ))}
               </ul>
+              </div>
+              </div>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <ActionLink
                   href={project.github || undefined}

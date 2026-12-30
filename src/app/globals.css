@@ -609,3 +609,82 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .award-card, .award-card::before, .experience-card { transition: none; }
 }
+
+.section-cue {
+  position: fixed;
+  top: 34%;
+  left: 0;
+  z-index: 32;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: none;
+  animation: cue-travel 1.9s cubic-bezier(.22, 1, .36, 1) both;
+}
+.section-cue-eye {
+  width: clamp(64px, 7.5vw, 110px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #8055ed;
+  box-shadow: 0 0 25px rgba(139,92,246,.2);
+}
+.section-cue-eye > span {
+  width: 47%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #101020;
+  transform: translate(-12%, -12%);
+}
+.section-cue-eye > span::after {
+  content: "";
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #06b6d4;
+}
+.section-cue-label { color: #f3f4f6; font: 700 clamp(16px, 1.8vw, 26px) var(--font-jetbrains); letter-spacing: .08em; white-space: nowrap; }
+@keyframes cue-travel {
+  0% { transform: translateX(-240px); opacity: 0; }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateX(75vw); opacity: 0; }
+}
+.ambient-comet {
+  position: absolute;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226,232,240,.65));
+  transform: rotate(35deg);
+  animation: comet-pass 10s linear infinite;
+  opacity: 0;
+}
+@keyframes comet-pass {
+  0%, 72% { left: 12%; top: 15%; opacity: 0; }
+  75% { opacity: .8; }
+  85% { left: 65%; top: 55%; opacity: 0; }
+  100% { left: 65%; top: 55%; opacity: 0; }
+}
+.grid-fade { opacity: .24; }
+.project-card { border-left: 3px solid #06b6d4; }
+.project-card.project-violet { border-left-color: #8b5cf6; }
+.project-label { color: #67e8f9; font: 600 12px var(--font-jetbrains); text-transform: uppercase; }
+.project-violet .project-label { color: #c4b5fd; }
+@media (min-width: 768px) {
+  .journey-track ol > li { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5rem; }
+  .journey-card { width: 100%; max-width: 400px; }
+  .journey-track ol > li:nth-child(odd) .journey-card { grid-column: 2; justify-self: start; }
+  .journey-track ol > li:nth-child(even) .journey-card { grid-column: 1; justify-self: end; }
+  .journey-track ol { display: flex; flex-direction: column; gap: 3rem; }
+  .journey-track ol > li { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce), (max-width: 767px) {
+  .section-cue { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-comet { animation: none; }
+}
