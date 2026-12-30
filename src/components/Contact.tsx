@@ -34,7 +34,7 @@ const channels = [
   {
     label: "Resume",
     href: profile.resume,
-    value: profile.resume ? "Download" : "Not added yet",
+    value: profile.resume ? "View PDF" : "Not added yet",
     icon: FileDown,
     pendingTitle: "Resume is not uploaded yet.",
     pendingBody: "A resume file has not been added, so there is nothing to download.",
@@ -113,6 +113,9 @@ export function Contact() {
               );
             })}
           </div>
+          <a href={profile.resume} download className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200">
+            <FileDown size={16} aria-hidden /> Download resume
+          </a>
 
           {!profile.email && <p className="mt-6 text-center text-sm text-gray-400">Contact email will be available when the profile is updated.</p>}
           {profile.email && <form onSubmit={onSubmit} className="mt-8 border-t border-white/8 pt-8" noValidate>

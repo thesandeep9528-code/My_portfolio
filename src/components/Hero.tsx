@@ -5,6 +5,7 @@ import { Github, Linkedin } from "lucide-react";
 import Image from "next/image";
 import { ActionLink } from "@/components/ActionLink";
 import { Magnetic } from "@/components/Magnetic";
+import { ResumeLink } from "@/components/ResumeLink";
 import { profile } from "@/lib/content";
 
 export function Hero() {
@@ -66,6 +67,7 @@ export function Hero() {
               Let&apos;s Connect
             </a>
           </Magnetic>
+          <ResumeLink className="btn-ghost min-w-44" />
         </motion.div>
 
         <div className="mt-6 flex items-center gap-3">

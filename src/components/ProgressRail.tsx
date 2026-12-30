@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { rail } from "@/lib/content";
-import { Home, Compass, Layers, Code2, Route, BriefcaseBusiness, Activity, Award, Orbit, Mail } from "lucide-react";
+import { profile, rail } from "@/lib/content";
+import { Home, Compass, Layers, Code2, Route, BriefcaseBusiness, Activity, Award, Orbit, Mail, FileText } from "lucide-react";
 
 const icons = [Home, Compass, Code2, Layers, Route, BriefcaseBusiness, Activity, Award, Orbit, Mail];
 
@@ -61,6 +61,10 @@ export function ProgressRail() {
           );
         })}
       </div>
+      <a href={profile.resume} target="_blank" rel="noopener noreferrer" aria-label="View resume (opens in a new tab)"
+        className="mt-3 grid h-7 w-7 place-items-center rounded-full border border-cyan-300/30 bg-[#111827] text-cyan-300 hover:text-white">
+        <FileText size={15} aria-hidden />
+      </a>
     </nav>
     <nav className="mobile-dock xl:hidden" aria-label="Quick section navigation">
       {rail.map((item, index) => {
@@ -73,6 +77,9 @@ export function ProgressRail() {
           </a>
         );
       })}
+      <a href={profile.resume} target="_blank" rel="noopener noreferrer" aria-label="View resume (opens in a new tab)">
+        <FileText size={18} aria-hidden />
+      </a>
     </nav>
     </>
   );

@@ -40,7 +40,7 @@ export function ActionLink({
       <a
         href={href}
         className={className}
-        {...(external ? { target: "_blank", rel: "noreferrer" } : { download: href.endsWith(".pdf") ? true : undefined })}
+        {...(external || href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         {children}
       </a>

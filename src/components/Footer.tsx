@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { nav, profile } from "@/lib/content";
+import { ResumeLink } from "@/components/ResumeLink";
 
 export function Footer() {
   return (
@@ -13,6 +14,7 @@ export function Footer() {
             </Link>
           ))}
         </nav>
+        <ResumeLink className="btn-ghost !py-2 !text-sm" />
       </div>
     </footer>
   );

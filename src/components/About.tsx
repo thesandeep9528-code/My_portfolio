@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { pathWords, profile } from "@/lib/content";
+import { ResumeLink } from "@/components/ResumeLink";
 
 const marks = [
   { label: "Foundations", detail: "Programming and Python, learned from the start." },
@@ -58,6 +59,7 @@ export function About() {
             <Link href="/#journey" className="mt-6 inline-flex text-sm font-semibold text-cyan-300 hover:text-cyan-200">
               Read the full timeline →
             </Link>
+            <div className="mt-4"><ResumeLink className="btn-ghost !py-2 !text-sm" /></div>
           </aside>
         </Reveal>
       </div>
