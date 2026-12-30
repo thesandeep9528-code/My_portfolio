@@ -121,12 +121,12 @@ function Orbit({ reduce }: { reduce: boolean }) {
       <div className="portrait-frame absolute left-1/2 top-1/2 h-[11rem] w-[11rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_120deg,#8b5cf6,#06b6d4,#8b5cf6)] p-[4px] shadow-[0_0_48px_rgba(139,92,246,0.35)] sm:h-[13.75rem] sm:w-[13.75rem]">
         <div className="relative h-full w-full overflow-hidden rounded-full bg-[#07070e]">
           <Image
-            src="/sandeep-portrait.jpeg"
+            src="/sandeep-profile.jpeg"
             alt="Portrait of Sandeep Kumar"
             fill
             sizes="(max-width: 639px) 176px, 220px"
             priority
-            className="object-cover object-[50%_35%]"
+            className="object-cover object-[50%_15%]"
           />
           <span aria-hidden className="portrait-scan" />
         </div>
