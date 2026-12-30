@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Github, Linkedin } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ActionLink } from "@/components/ActionLink";
 import { Magnetic } from "@/components/Magnetic";
@@ -161,8 +162,15 @@ function Orbit({ reduce }: { reduce: boolean }) {
         className={`absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-cyan-300/30 sm:h-48 sm:w-48 ${reduce ? "" : "orbit-spin"}`}
       />
       <div className="absolute left-1/2 top-1/2 h-[7.5rem] w-[7.5rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_120deg,#8b5cf6,#06b6d4,#8b5cf6)] p-[2px] shadow-[0_0_48px_rgba(139,92,246,0.35)]">
-        <div className="grid h-full w-full place-items-center rounded-full bg-[#07070e] text-2xl font-black tracking-tight">
-          SK
+        <div className="relative h-full w-full overflow-hidden rounded-full bg-[#07070e]">
+          <Image
+            src="/sandeep-portrait.jpeg"
+            alt="Portrait of Sandeep Kumar"
+            fill
+            sizes="120px"
+            priority
+            className="object-cover object-[50%_35%]"
+          />
         </div>
       </div>
       {satellites.map((node) => (
