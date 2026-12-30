@@ -9,14 +9,14 @@ export function RevealTitle({ title }: { title: string }) {
       <span className="sr-only">{title}</span>
       <span aria-hidden className="title-words">
         {title.split(" ").map((word, index) => (
-          <span className="title-mask" key={`${word}-${index}`}>
+          <motion.span className="title-mask" key={`${word}-${index}`}
+            initial={reduced ? false : "hidden"} whileInView="visible"
+            viewport={{ once: true, amount: 0.5 }}>
             <motion.span
-              initial={reduced ? false : { y: "105%", rotate: 3 }}
-              whileInView={{ y: "0%", rotate: 0 }}
-              viewport={{ once: true, amount: 0.7 }}
+              variants={{ hidden: { y: "105%", rotate: 3 }, visible: { y: "0%", rotate: 0 } }}
               transition={{ duration: 0.75, delay: index * 0.055, ease: [0.16, 1, 0.3, 1] }}
             >{word}</motion.span>
-          </span>
+          </motion.span>
         ))}
       </span>
     </h2>

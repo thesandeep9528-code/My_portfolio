@@ -10,6 +10,7 @@ const labels: Record<string, string> = {
   experience: "Professional Journey",
   building: "Now Building",
   achievements: "Achievements",
+  "coding-universe": "Coding Universe",
   contact: "Get in Touch",
 };
 

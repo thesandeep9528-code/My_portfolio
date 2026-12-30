@@ -464,6 +464,9 @@ button {
   backdrop-filter: blur(18px);
 }
 .mobile-dock a {
+  flex: 1;
+  min-width: 0;
+  max-width: 36px;
   display: grid;
   place-items: center;
   width: 36px;
@@ -719,4 +722,75 @@ button {
 #achievements .mt-14 { margin-top: 2rem; }
 @media (min-width: 1024px) {
   #achievements .mt-14 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.universe-card { padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: 18px; box-shadow: none; }
+.orbit-system {
+  position: relative;
+  width: min(100%, 390px);
+  aspect-ratio: 1;
+  margin: 1rem auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,.14), rgba(6,182,212,.05) 40%, transparent 72%);
+}
+.orbit-sun {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
+  color: #101018;
+  box-shadow: 0 0 30px rgba(139,92,246,.65);
+}
+main { overflow-x: clip; }
+.orbit-ring {
+  position: absolute;
+  inset: var(--orbit-inset);
+  border: 1px dashed rgba(167,139,250,.18);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: universe-spin var(--orbit-time) linear infinite;
+  animation-delay: var(--orbit-delay);
+}
+.orbit-planet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  border: 1px solid var(--planet-color);
+  border-radius: 50%;
+  background: #11111e;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--planet-color) 45%, transparent);
+  animation: universe-spin var(--orbit-time) linear infinite reverse;
+  animation-delay: var(--orbit-delay);
+}
+.planet-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--planet-color); }
+.planet-name {
+  position: absolute;
+  left: 50%;
+  top: 25px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 9px var(--font-jetbrains);
+  color: #cbd5e1;
+}
+.orbit-planet:hover, .orbit-planet:focus-visible { z-index: 5; box-shadow: 0 0 20px var(--planet-color); }
+.orbit-ring:has(.orbit-planet:hover), .orbit-ring:has(.orbit-planet:focus-visible) { z-index: 4; }
+.orbit-system:hover .orbit-ring, .orbit-system:hover .orbit-planet,
+.orbit-system:focus-within .orbit-ring, .orbit-system:focus-within .orbit-planet,
+.orbit-paused .orbit-ring, .orbit-paused .orbit-planet { animation-play-state: paused; }
+@keyframes universe-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring, .orbit-planet { animation: none; }
 }

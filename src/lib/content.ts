@@ -35,6 +35,7 @@ export const nav: NavItem[] = [
   { id: "experience", label: "Experience" },
   { id: "building", label: "Now" },
   { id: "achievements", label: "Record" },
+  { id: "coding-universe", label: "Universe" },
   { id: "contact", label: "Contact" },
 ];
 

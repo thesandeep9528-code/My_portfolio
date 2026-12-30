@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { rail } from "@/lib/content";
-import { Home, Compass, Layers, Code2, Route, BriefcaseBusiness, Activity, Award, Mail } from "lucide-react";
+import { Home, Compass, Layers, Code2, Route, BriefcaseBusiness, Activity, Award, Orbit, Mail } from "lucide-react";
 
-const icons = [Home, Compass, Code2, Layers, Route, BriefcaseBusiness, Activity, Award, Mail];
+const icons = [Home, Compass, Code2, Layers, Route, BriefcaseBusiness, Activity, Award, Orbit, Mail];
 
 export function ProgressRail() {
   const pathname = usePathname();
