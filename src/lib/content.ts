@@ -32,6 +32,7 @@ export const nav: NavItem[] = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "journey", label: "Journey" },
+  { id: "experience", label: "Experience" },
   { id: "building", label: "Now" },
   { id: "achievements", label: "Record" },
   { id: "contact", label: "Contact" },
@@ -203,13 +204,52 @@ export const journey = [
 ];
 
 export type Certification = { title: string; issuer: string; year: string };
-export type Experience = { role: string; org: string; period: string; detail: string };
-export type Award = { title: string; detail: string };
+export type Experience = { role: string; org: string; type: string; period?: string; points: string[] };
+export type Award = { title: string; position: string; detail: string; certificate?: string; repo?: string };
 
 /** Add real entries only. Empty arrays render as open slots, not invented honors. */
 export const certifications: Certification[] = [];
-export const experience: Experience[] = [];
-export const awards: Award[] = [];
+export const experience: Experience[] = [
+  {
+    role: "Independent AI Developer",
+    org: "Self-directed Project Development",
+    type: "Self-directed Project Development",
+    period: "2025 – Present",
+    points: [
+      "Building practical Generative AI applications using Python and Large Language Models.",
+      "Developing RAG-based applications using embeddings, vector databases and LLMs.",
+      "Building AI-powered products including Edusarthi AI, MockSarthi, Code Reviewer AI and InsightDB.",
+      "Working with Streamlit, FastAPI, Python, PostgreSQL and ChromaDB.",
+      "Exploring MCP and multi-agent architectures.",
+    ],
+  },
+  {
+    role: "Data Analytics & Dashboard Development",
+    org: "VVDN Technologies – Dashboard Project",
+    type: "Project-based Work",
+    points: [
+      "Prepared an Excel-based business intelligence dashboard for VVDN-related PCBA manufacturing company research.",
+      "Collected, organized and structured company-level data.",
+      "Performed data cleaning and analysis to make information more useful.",
+      "Created executive-level visualizations to communicate business insights.",
+      "Focused on a clear, professional dashboard for business understanding.",
+    ],
+  },
+];
+export const awards: Award[] = [
+  {
+    position: "3rd",
+    title: "SIH Internal Hackathon",
+    detail: "Secured 3rd position in the Smart India Hackathon internal hackathon.",
+    certificate: "/certificates/sih-internal.jpeg",
+  },
+  {
+    position: "2nd",
+    title: "College AI Hackathon (HACKTOBER)",
+    detail: "Our team secured 2nd position in the college-level AI Hackathon.",
+    repo: "https://github.com/thesandeep9528-code/HACKATOBER",
+  },
+];
 
 export const pathWords = [
   "Python & programming",

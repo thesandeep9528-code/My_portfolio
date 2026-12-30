@@ -19,7 +19,7 @@ try {
     await page.goto(process.env.PORTFOLIO_URL || "http://localhost:3000", { waitUntil: "networkidle" });
     await page.waitForTimeout(1400);
     if (output) await page.screenshot({ path: `${output}/portfolio-${viewport.width}.png` });
-    const ids = ["about", "skills", "projects", "journey", "building", "achievements", "contact"];
+    const ids = ["about", "skills", "projects", "journey", "experience", "building", "achievements", "contact"];
     for (const id of ids) {
       const section = page.locator("#" + id);
       await section.scrollIntoViewIfNeeded();
@@ -28,6 +28,10 @@ try {
       if (output) await page.screenshot({ path: `${output}/portfolio-${viewport.width}-${id}.png` });
     }
     assert.equal(await page.locator(".project-card").count(), 5);
+    await page.getByRole("button", { name: "View certificate" }).first().click();
+    assert(await page.getByRole("dialog").isVisible());
+    await page.getByRole("button", { name: "Close certificate" }).click();
+    assert.equal(await page.getByRole("dialog").count(), 0);
     await page.getByRole("button", { name: "RAG", exact: true }).click();
     assert.equal(await page.getByRole("button", { name: "RAG", exact: true }).getAttribute("aria-pressed"), "true");
     await page.locator(".project-card a").first().click();
