@@ -832,3 +832,71 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   #journey .journey-card, #journey .journey-card::after { transition: none; }
 }
+
+/* Static viewport lighting keeps the sheen inexpensive while scrolling. */
+.portfolio-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 12%, rgba(99, 60, 180, .27), transparent 42%),
+    radial-gradient(ellipse at 90% 40%, rgba(0, 135, 160, .19), transparent 38%),
+    radial-gradient(ellipse at 27% 95%, rgba(156, 93, 30, .13), transparent 38%),
+    linear-gradient(125deg, #090912, #080c17 52%, #100b17);
+}
+.atmosphere-light {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 22%, rgba(158, 148, 255, .055) 35%, transparent 47%, transparent 65%, rgba(70, 211, 231, .04) 75%, transparent 86%);
+}
+.atmosphere-stars {
+  position: absolute;
+  inset: 0;
+  opacity: .65;
+  background-image:
+    radial-gradient(1.5px 1.5px at 9% 16%, #a5b4fc, transparent),
+    radial-gradient(1px 1px at 34% 63%, #67e8f9, transparent),
+    radial-gradient(1.5px 1.5px at 71% 29%, #fde68a, transparent),
+    radial-gradient(1px 1px at 87% 81%, #c4b5fd, transparent),
+    radial-gradient(1px 1px at 53% 42%, #94a3b8, transparent);
+  background-size: 330px 270px, 410px 340px, 520px 390px, 290px 310px, 370px 430px;
+}
+/* Avoid repeated backdrop sampling across the many portfolio cards. */
+.glass, #journey .journey-card { backdrop-filter: none; }
+#journey .journey-track li { --journey-accent: #facc65; --journey-rgb: 250, 204, 101; }
+#journey .journey-track li:nth-child(even) { --journey-accent: #67e8f9; --journey-rgb: 103, 232, 249; }
+#journey .journey-card h3 { color: var(--journey-accent); }
+#journey .section-title, #about .section-title {
+  background: none;
+  color: #e2e8f0;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+#journey .title-mask:nth-child(3n + 1) { color: #facc65; }
+#journey .title-mask:nth-child(3n + 2) { color: #67e8f9; }
+#about .title-mask:nth-child(3n + 1) { color: #c4b5fd; }
+#about .title-mask:nth-child(3n + 2) { color: #67e8f9; }
+#about .eyebrow { color: #c4b5fd; }
+#journey .eyebrow { color: #facc65; }
+#about .about-intro {
+  color: #dbeafe;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 550;
+  line-height: 1.5;
+  border-left: 3px solid #a78bfa;
+  padding-left: 1rem;
+}
+#about .space-y-5 { color: #bdcbe0; }
+#about .space-y-5 strong { color: #c4b5fd; font-weight: 650; }
+#about .space-y-5 p:nth-child(3) strong { color: #facc65; }
+#about .space-y-5 p:nth-child(4) strong { color: #67e8f9; }
+#about .about-path {
+  background: linear-gradient(145deg, rgba(32, 24, 55, .94), rgba(10, 21, 34, .94));
+  border-color: rgba(167, 139, 250, .32);
+}
+#about .about-path li:nth-child(odd) > div > p:first-child { color: #c4b5fd; }
+#about .about-path li:nth-child(even) > div > p:first-child { color: #67e8f9; }

@@ -6,12 +6,8 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   devIndicators: false,
   agentRules: false,
-  turbopack: {
-    root: path.resolve(process.cwd()),
-  },
-  experimental: {
-    agentUpgrade: false,
-  },
+  turbopack: { root: path.resolve(process.cwd()) },
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;

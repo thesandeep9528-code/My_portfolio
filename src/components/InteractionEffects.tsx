@@ -18,17 +18,28 @@ export function InteractionEffects() {
       ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
       if (!bounds.width) ripple.remove();
     };
+    let frame = 0;
+    let pending: { card: HTMLElement; x: number; y: number } | null = null;
     const onMove = (event: PointerEvent) => {
       if (reduced.matches || event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
       const card = event.target.closest<HTMLElement>(".project-card, .journey-card");
       if (!card) return;
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
-      card.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+      pending = { card, x: event.clientX, y: event.clientY };
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        if (!pending) return;
+        const { card, x, y } = pending;
+        const bounds = card.getBoundingClientRect();
+        card.style.setProperty("--spot-x", `${x - bounds.left}px`);
+        card.style.setProperty("--spot-y", `${y - bounds.top}px`);
+        pending = null;
+      });
     };
     document.addEventListener("click", onClick, { passive: true });
     document.addEventListener("pointermove", onMove, { passive: true });
     return () => {
+      window.cancelAnimationFrame(frame);
       document.removeEventListener("click", onClick);
       document.removeEventListener("pointermove", onMove);
       document.querySelectorAll(".interaction-ripple").forEach((node) => node.remove());

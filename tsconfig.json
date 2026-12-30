@@ -37,6 +37,7 @@
   ],
   "exclude": [
     "node_modules",
-    ".next-test"
+    ".next-test",
+    ".next-vercel-check"
   ]
 }

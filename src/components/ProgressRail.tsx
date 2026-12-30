@@ -17,15 +17,15 @@ export function ProgressRail() {
       .map((item) => document.getElementById(item.id))
       .filter((node): node is HTMLElement => Boolean(node));
 
-    let frame = 0;
+    let timer = 0;
     const update = () => {
-      frame = 0;
+      timer = 0;
       const line = window.innerHeight * 0.38;
       const current = nodes.filter((node) => node.getBoundingClientRect().top <= line).at(-1);
       setActive(current?.id ?? "hero");
     };
     const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
+      if (!timer) timer = window.setTimeout(update, 120);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -33,7 +33,7 @@ export function ProgressRail() {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
     };
   }, [pathname]);
 

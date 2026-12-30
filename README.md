@@ -15,11 +15,20 @@ Open http://localhost:3000 in your browser.
 
 ```bash
 npm run lint
-npm run build -- --webpack
+npm run build
+npm run start
 ```
 
 ## Personalize
 
 Edit `src/lib/content.ts` to update the profile, project details, skills and links. Add a resume under `public` and set its path in the profile if desired.
 
-Deploy to Vercel using the Next.js preset. Keep local environment files and secrets out of Git.
+## Deploy to Vercel
+
+Import this repository into Vercel and select the Next.js framework preset.
+Use the repository root as the project directory and leave the output directory
+at its default. The build command is `npm run build`. No API key or environment
+variables are required for the portfolio.
+
+Keep local environment files and secrets out of Git. Changes pushed to the
+connected production branch can trigger a deployment automatically.

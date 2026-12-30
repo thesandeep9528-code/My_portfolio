@@ -8,12 +8,10 @@ import { Hero } from "@/components/Hero";
 import { Journey } from "@/components/Journey";
 import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
-import { SectionTransition } from "@/components/SectionTransition";
 
 export default function HomePage() {
   return (
     <main>
-      <SectionTransition />
       <Hero />
       <About />
       <Skills />

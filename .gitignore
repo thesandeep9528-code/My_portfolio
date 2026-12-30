@@ -1,6 +1,7 @@
 node_modules
 .next
 .next-test
+.next-vercel-check
 out
 build
 .vercel
