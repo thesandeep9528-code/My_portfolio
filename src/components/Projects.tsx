@@ -18,11 +18,9 @@ export function Projects() {
     }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("project-entry-visible");
-        observer.unobserve(entry.target);
+        entry.target.classList.toggle("project-entry-visible", entry.isIntersecting);
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
     cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();
   }, [reduce]);
