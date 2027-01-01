@@ -2,6 +2,8 @@
 
 A responsive developer portfolio built with Next.js, React, TypeScript and Tailwind CSS. It runs without an API key.
 
+**Live portfolio:** [sandeepkumar-phi.vercel.app](https://sandeepkumar-phi.vercel.app/)
+
 ## Getting started
 
 ```bash
@@ -9,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
+Open the local development server at the address printed by `npm run dev`.
 
 ## Checks
 
