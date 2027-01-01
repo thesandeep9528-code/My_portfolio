@@ -1,11 +1,14 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { ActionLink } from "@/components/ActionLink";
-import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { projects } from "@/lib/content";
 
 export function Projects() {
+  const reduce = useReducedMotion();
   return (
     <section id="projects" className="relative z-10 mx-auto w-full max-w-6xl px-5 py-28 sm:px-8">
       <SectionHeading
@@ -16,8 +19,13 @@ export function Projects() {
 
       <div className="mt-14 space-y-5">
         {projects.map((project, index) => (
-          <Reveal key={project.slug} delay={index * 0.04}>
-            <article className={`project-card glass relative rounded-2xl p-6 sm:p-9 ${index % 2 ? "project-violet" : ""}`}>
+          <motion.article
+            key={project.slug}
+            initial={reduce ? false : { opacity: 0, x: index % 2 ? 90 : -90, y: 30, scale: 0.96 }}
+            whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.16 }}
+            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 115, damping: 15, mass: 0.8, delay: (index % 2) * 0.07 }}
+            className={`project-card glass relative rounded-2xl p-6 sm:p-9 ${index % 2 ? "project-violet" : ""}`}>
               <span className="pointer-events-none absolute bottom-6 left-0 top-6 w-px bg-gradient-to-b from-violet-400 to-cyan-300" />
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
@@ -70,8 +78,7 @@ export function Projects() {
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">Links pending</span>
                 ) : null}
               </div>
-            </article>
-          </Reveal>
+            </motion.article>
         ))}
       </div>
     </section>

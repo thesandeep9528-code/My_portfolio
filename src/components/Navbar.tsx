@@ -4,7 +4,6 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/content";
-import { ResumeLink } from "@/components/ResumeLink";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -54,7 +53,6 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <ResumeLink className="btn-ghost !px-4 !py-2.5 !text-sm" />
           <Link href="/#contact" className="btn-primary hidden !px-4 !py-2.5 !text-sm lg:inline-flex">
             Let&apos;s Connect
           </Link>
@@ -97,7 +95,6 @@ export function Navbar() {
             <Link href="/#contact" onClick={() => setOpen(false)} className="btn-primary mt-6 w-fit">
               Let&apos;s Connect
             </Link>
-            <ResumeLink className="btn-ghost mt-3 w-fit" />
           </nav>
         </div>
       ) : null}
