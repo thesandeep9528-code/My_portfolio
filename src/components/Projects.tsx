@@ -19,13 +19,15 @@ export function Projects() {
 
       <div className="mt-14 space-y-5">
         {projects.map((project, index) => (
-          <motion.article
+          <motion.div
             key={project.slug}
-            initial={reduce ? false : { opacity: 0, x: index % 2 ? 180 : -180, y: 85, scale: 0.88, rotate: index % 2 ? 3 : -3 }}
-            whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.08, margin: "0px 0px -8% 0px" }}
-            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 175, damping: 11, mass: 0.65, delay: index * 0.09 }}
-            className={`project-card glass relative rounded-2xl p-6 sm:p-9 ${index % 2 ? "project-violet" : ""}`}>
+            className="project-entry"
+            initial={reduce ? false : { opacity: 0, x: index % 2 ? 320 : -320, y: 110, scale: 0.72, rotate: index % 2 ? 8 : -8 }}
+            whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
+            viewport={{ once: true, amount: 0.01, margin: "0px 0px -12% 0px" }}
+            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 220, damping: 10, mass: 0.55, delay: index * 0.12 }}
+          >
+          <article className={`project-card glass relative rounded-2xl p-6 sm:p-9 ${index % 2 ? "project-violet" : ""}`}>
               <span className="pointer-events-none absolute bottom-6 left-0 top-6 w-px bg-gradient-to-b from-violet-400 to-cyan-300" />
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
@@ -78,7 +80,8 @@ export function Projects() {
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-500">Links pending</span>
                 ) : null}
               </div>
-            </motion.article>
+          </article>
+          </motion.div>
         ))}
       </div>
     </section>
