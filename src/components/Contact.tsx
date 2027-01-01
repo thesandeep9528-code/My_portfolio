@@ -76,7 +76,7 @@ export function Contact() {
           <p className="eyebrow">Contact</p>
           <h2 className="section-title mt-3 text-4xl font-extrabold tracking-[-0.04em] sm:text-6xl">Let&apos;s connect.</h2>
           <p className="mt-5 text-base leading-relaxed text-gray-400 sm:text-lg">
-            LinkedIn, GitHub, email, and the resume are here. A link that is not listed yet opens a short note instead of a broken page.
+            LinkedIn, GitHub and email are here. A link that is not listed yet opens a short note instead of a broken page.
           </p>
         </Reveal>
       </div>

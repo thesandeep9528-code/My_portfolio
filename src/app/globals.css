@@ -181,14 +181,22 @@ button {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    115deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.05) 48%,
-    transparent 62%
+    112deg,
+    transparent 23%,
+    rgba(250, 204, 101, 0.12) 37%,
+    rgba(255, 255, 255, 0.42) 49%,
+    rgba(103, 232, 249, 0.22) 56%,
+    transparent 70%
   );
   transform: translateX(-120%);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
+  z-index: 1;
+}
+
+.project-card > :not(span) {
+  position: relative;
+  z-index: 2;
 }
 
 .project-card:hover {
@@ -386,14 +394,17 @@ button {
 .project-entry {
   width: 100%;
   opacity: 0;
-  transform: translate3d(calc(var(--project-side) * 72vw), 95px, 0) scale(.78) rotate(calc(var(--project-side) * 7deg));
-  transition: opacity .28s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
+  transform: translate3d(calc(var(--project-side) * 64vw), 84px, 0) scale(.76) rotate(calc(var(--project-side) * 8deg));
+  transition: opacity .24s ease, transform 1.05s cubic-bezier(.34, 1.56, .64, 1);
   transition-delay: var(--project-delay);
   will-change: transform, opacity;
 }
 .project-entry-visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0); }
+.project-entry-visible .project-card::after {
+  transform: translateX(120%);
+  transition-delay: calc(var(--project-delay) + 160ms);
+}
 .project-card:hover { box-shadow: 0 18px 58px rgba(103, 232, 249, .16), 0 0 0 1px rgba(250, 204, 101, .22); }
-.project-card::after { background: linear-gradient(115deg, transparent 25%, rgba(250, 204, 101, .12) 42%, rgba(255, 255, 255, .15) 50%, rgba(103, 232, 249, .1) 58%, transparent 72%); }
 .project-card.project-violet:hover { box-shadow: 0 18px 58px rgba(167, 139, 250, .18), 0 0 0 1px rgba(167, 139, 250, .25); }
 @media (prefers-reduced-motion: reduce) {
   .project-card, .project-entry { will-change: auto; }
