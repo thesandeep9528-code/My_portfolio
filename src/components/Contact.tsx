@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Mail } from "lucide-react";
+import { FileText, Github, Linkedin, Mail } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { ActionLink } from "@/components/ActionLink";
 import { Reveal } from "@/components/Reveal";
@@ -30,6 +30,14 @@ const channels = [
     icon: Mail,
     pendingTitle: "Email is not listed yet.",
     pendingBody: "A contact email has not been added, so there is no address to open.",
+  },
+  {
+    label: "Resume",
+    href: profile.resume,
+    value: "View PDF",
+    icon: FileText,
+    pendingTitle: "Resume is not available yet.",
+    pendingBody: "A resume file has not been added to this portfolio.",
   },
 ];
 
@@ -76,7 +84,7 @@ export function Contact() {
           <p className="eyebrow">Contact</p>
           <h2 className="section-title mt-3 text-4xl font-extrabold tracking-[-0.04em] sm:text-6xl">Let&apos;s connect.</h2>
           <p className="mt-5 text-base leading-relaxed text-gray-400 sm:text-lg">
-            LinkedIn, GitHub and email are here. A link that is not listed yet opens a short note instead of a broken page.
+            LinkedIn, GitHub, email and my resume are all here. A link that is not listed yet opens a short note instead of a broken page.
           </p>
         </Reveal>
       </div>

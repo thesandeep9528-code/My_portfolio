@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { nav, profile } from "@/lib/content";
-import { ResumeLink } from "@/components/ResumeLink";
 import { Github, Linkedin } from "lucide-react";
 
 export function Footer() {
@@ -18,7 +17,6 @@ export function Footer() {
         <div className="flex items-center gap-3">
           <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-gray-300 transition hover:border-cyan-300/40 hover:text-white"><Github size={18} /></a>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-gray-300 transition hover:border-cyan-300/40 hover:text-white"><Linkedin size={18} /></a>
-          <ResumeLink className="btn-ghost !py-2 !text-sm" />
         </div>
       </div>
     </footer>
