@@ -928,3 +928,32 @@ main { overflow-x: clip; }
 }
 #about .about-path li:nth-child(odd) > div > p:first-child { color: #c4b5fd; }
 #about .about-path li:nth-child(even) > div > p:first-child { color: #67e8f9; }
+
+/* Keep cards a touch more compact while preserving their original layouts. */
+#projects .project-card { padding: 1.35rem; }
+#about .about-path,
+#skills .skill-station,
+#journey .journey-card,
+#experience .experience-card { padding: 1.35rem; }
+#achievements .award-card { padding: 1.2rem; }
+#achievements article.glass:not(.award-card) { padding: 1.35rem; }
+#coding-universe .universe-card { padding: 1.2rem; }
+#contact .glass { padding: 1.2rem; }
+#contact .glass > div:first-child a { padding: .85rem; }
+#skills > .mt-14,
+#achievements > .mt-14,
+#achievements > .mt-6,
+#coding-universe > .universe-grid { gap: 1rem; }
+#about .about-path ol > li + li { margin-top: 1rem; }
+#journey .journey-track ol > li + li { margin-top: 1.25rem; }
+
+@media (min-width: 640px) {
+  #projects .project-card { padding: 1.8rem; }
+  #about .about-path,
+  #skills .skill-station,
+  #journey .journey-card { padding: 1.55rem; }
+  #experience .experience-card,
+  #achievements article.glass:not(.award-card) { padding: 1.6rem; }
+  #coding-universe .universe-card { padding: 1.65rem; }
+  #contact .glass { padding: 1.6rem; }
+}
