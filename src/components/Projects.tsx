@@ -21,10 +21,10 @@ export function Projects() {
         {projects.map((project, index) => (
           <motion.article
             key={project.slug}
-            initial={reduce ? false : { opacity: 0, x: index % 2 ? 90 : -90, y: 30, scale: 0.96 }}
+            initial={reduce ? false : { opacity: 0, x: index % 2 ? 180 : -180, y: 85, scale: 0.88, rotate: index % 2 ? 3 : -3 }}
             whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.16 }}
-            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 115, damping: 15, mass: 0.8, delay: (index % 2) * 0.07 }}
+            viewport={{ once: true, amount: 0.08, margin: "0px 0px -8% 0px" }}
+            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 175, damping: 11, mass: 0.65, delay: index * 0.09 }}
             className={`project-card glass relative rounded-2xl p-6 sm:p-9 ${index % 2 ? "project-violet" : ""}`}>
               <span className="pointer-events-none absolute bottom-6 left-0 top-6 w-px bg-gradient-to-b from-violet-400 to-cyan-300" />
               <div className="flex flex-wrap items-start justify-between gap-4">
