@@ -6,9 +6,26 @@ import Link from "next/link";
 import { ActionLink } from "@/components/ActionLink";
 import { SectionHeading } from "@/components/SectionHeading";
 import { projects } from "@/lib/content";
+import { useEffect } from "react";
 
 export function Projects() {
   const reduce = useReducedMotion();
+  useEffect(() => {
+    const cards = document.querySelectorAll<HTMLElement>(".project-entry");
+    if (reduce) {
+      cards.forEach((card) => card.classList.add("project-entry-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("project-entry-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, [reduce]);
   return (
     <section id="projects" className="relative z-10 mx-auto w-full max-w-6xl px-5 py-28 sm:px-8">
       <SectionHeading
@@ -22,10 +39,7 @@ export function Projects() {
           <motion.div
             key={project.slug}
             className="project-entry"
-            initial={reduce ? false : { opacity: 0, x: index % 2 ? 320 : -320, y: 110, scale: 0.72, rotate: index % 2 ? 8 : -8 }}
-            whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, rotate: 0 }}
-            viewport={{ once: true, amount: 0.01, margin: "0px 0px -12% 0px" }}
-            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 220, damping: 10, mass: 0.55, delay: index * 0.12 }}
+            style={{ "--project-side": index % 2 ? "1" : "-1", "--project-delay": `${index * 110}ms` } as React.CSSProperties}
           >
           <article className={`project-card glass relative rounded-2xl p-6 sm:p-9 ${index % 2 ? "project-violet" : ""}`}>
               <span className="pointer-events-none absolute bottom-6 left-0 top-6 w-px bg-gradient-to-b from-violet-400 to-cyan-300" />
