@@ -20,7 +20,7 @@ export const profile = {
   github: "https://github.com/thesandeep9528-code",
   linkedin: "https://www.linkedin.com/in/sandeep-kumar-488581423/",
   email: "thesandeep9528@gmail.com",
-  resume: "/sandeep-kumar-resume.pdf",
+  resume: "/sandeep-kumar-resume-final.pdf",
   college: "Rajkiya Engineering College, Azamgarh",
   cgpa: "8.4",
 };
