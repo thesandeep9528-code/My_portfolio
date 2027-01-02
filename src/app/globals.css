@@ -921,20 +921,22 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .portfolio-atmosphere::before, .portfolio-atmosphere::after { animation: none; } }
 .atmosphere-fireflies { position:absolute; inset:0; opacity:.72; background-image: radial-gradient(3px 3px at 16% 31%, rgba(255,190,96,.85), transparent 70%), radial-gradient(2px 2px at 74% 18%, rgba(255,214,140,.8), transparent 70%), radial-gradient(2.5px 2.5px at 82% 72%, rgba(255,147,90,.72), transparent 70%), radial-gradient(2px 2px at 41% 84%, rgba(192,132,252,.8), transparent 70%), radial-gradient(2px 2px at 56% 48%, rgba(255,208,120,.8), transparent 70%); background-size: 420px 390px, 510px 440px, 360px 520px, 480px 350px, 560px 460px; animation: firefly-drift 18s ease-in-out infinite alternate; }
 @keyframes firefly-drift { from { transform: translate3d(0,1vh,0); opacity:.42; } to { transform: translate3d(-1vw,-2vh,0); opacity:.85; } }
-.skill-station { --skill-accent: #c084fc; position:relative; overflow:hidden; border-color: color-mix(in srgb, var(--skill-accent) 23%, transparent); background: linear-gradient(140deg, color-mix(in srgb, var(--skill-accent) 9%, rgba(13,16,30,.78)), rgba(8,11,21,.72)); transition: border-color .3s ease, box-shadow .35s ease, transform .35s cubic-bezier(.2,.8,.2,1), background .35s ease; }
+.skill-station { --skill-accent: #c084fc; position:relative; overflow:hidden; isolation:isolate; border-color: color-mix(in srgb, var(--skill-accent) 23%, transparent); background: linear-gradient(140deg, color-mix(in srgb, var(--skill-accent) 9%, rgba(13,16,30,.62)), rgba(8,11,21,.58)); transition: border-color .3s ease, box-shadow .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), background .35s ease; }
 .skill-tone-0 { --skill-accent:#c084fc; }
 .skill-tone-1 { --skill-accent:#67e8f9; }
 .skill-tone-2 { --skill-accent:#facc65; }
 .skill-tone-3 { --skill-accent:#fb8baf; }
 .skill-tone-4 { --skill-accent:#a5b4fc; }
-.skill-station:hover { transform:translateY(-5px); border-color:var(--skill-accent); box-shadow:0 16px 42px color-mix(in srgb,var(--skill-accent) 18%,transparent), inset 0 0 28px color-mix(in srgb,var(--skill-accent) 7%,transparent); }
+.skill-station:hover { transform:translateY(-9px) scale(1.025) rotateX(1deg); border-color:var(--skill-accent); background:linear-gradient(140deg,color-mix(in srgb,var(--skill-accent) 17%,rgba(13,16,30,.68)),rgba(8,11,21,.7)); box-shadow:0 22px 52px color-mix(in srgb,var(--skill-accent) 28%,transparent), inset 0 0 35px color-mix(in srgb,var(--skill-accent) 11%,transparent); }
 .skill-station:hover h3,.skill-station:hover > div > svg { color:var(--skill-accent); }
 .skill-station .chip:hover,.skill-station .chip[data-active="true"] { border-color:var(--skill-accent); color:var(--skill-accent); box-shadow:0 0 16px color-mix(in srgb,var(--skill-accent) 20%,transparent); }
-.skill-station::after { content:""; position:absolute; inset:-30% auto -30% -70%; width:36%; pointer-events:none; transform:rotate(18deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),color-mix(in srgb,var(--skill-accent) 18%,transparent),transparent); transition:left .7s cubic-bezier(.2,.8,.2,1); }
+.skill-station::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0; background:radial-gradient(ellipse at 18% 0%,color-mix(in srgb,var(--skill-accent) 28%,transparent),transparent 62%); transition:opacity .3s ease; }
+.skill-station::after { content:""; position:absolute; z-index:2; inset:-30% auto -30% -70%; width:46%; pointer-events:none; transform:rotate(18deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),color-mix(in srgb,var(--skill-accent) 30%,transparent),transparent); transition:left .7s cubic-bezier(.2,.8,.2,1); }
+.skill-station:hover::before { opacity:1; }
 .skill-station:hover::after { left:140%; }
 @media (prefers-reduced-motion: reduce) { .atmosphere-fireflies { animation:none; } .skill-station,.skill-station::after { transition:none; } }
 /* Avoid repeated backdrop sampling across the many portfolio cards. */
-.glass, #journey .journey-card { backdrop-filter: none; }
+.glass, #journey .journey-card { background-color: rgba(12, 14, 28, .58); border-color: rgba(215, 198, 255, .16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 #journey .journey-track li { --journey-accent: #facc65; --journey-rgb: 250, 204, 101; }
 #journey .journey-track li:nth-child(even) { --journey-accent: #67e8f9; --journey-rgb: 103, 232, 249; }
 #journey .journey-card h3 { color: var(--journey-accent); }
