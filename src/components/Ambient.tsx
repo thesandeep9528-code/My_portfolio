@@ -4,6 +4,7 @@ export function Ambient() {
     <div className="portfolio-atmosphere" aria-hidden>
       <div className="atmosphere-light" />
       <div className="atmosphere-stars" />
+      <div className="atmosphere-fireflies" />
     </div>
   );
 }

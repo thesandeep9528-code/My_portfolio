@@ -20,7 +20,7 @@ export function Skills() {
           const Icon = icons[index];
           return (
             <motion.article key={group.id}
-              className="skill-station glass relative rounded-2xl p-6 sm:p-8"
+              className={`skill-station skill-tone-${index} glass relative rounded-2xl p-6 sm:p-8`}
               initial={reduced ? false : { opacity: 0, y: 22, scale: .98 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: .2 }}
