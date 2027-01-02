@@ -23,6 +23,8 @@ export function Skills() {
               className={`skill-station skill-tone-${index} glass relative rounded-2xl p-6 sm:p-8`}
               initial={reduced ? false : { opacity: 0, y: 22, scale: .98 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              whileHover={reduced ? undefined : { y: -9, scale: 1.025, rotateX: 1 }}
+              whileTap={reduced ? undefined : { scale: .99 }}
               viewport={{ once: true, amount: .2 }}
               transition={{ duration: .65, delay: (index % 2) * .1, ease: [.16, 1, .3, 1] }}>
               <span className="station-light" aria-hidden />

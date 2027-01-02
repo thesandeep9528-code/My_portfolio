@@ -927,16 +927,16 @@ main { overflow-x: clip; }
 .skill-tone-2 { --skill-accent:#facc65; }
 .skill-tone-3 { --skill-accent:#fb8baf; }
 .skill-tone-4 { --skill-accent:#a5b4fc; }
-.skill-station:hover { transform:translateY(-9px) scale(1.025) rotateX(1deg); border-color:var(--skill-accent); background:linear-gradient(140deg,color-mix(in srgb,var(--skill-accent) 17%,rgba(13,16,30,.68)),rgba(8,11,21,.7)); box-shadow:0 22px 52px color-mix(in srgb,var(--skill-accent) 28%,transparent), inset 0 0 35px color-mix(in srgb,var(--skill-accent) 11%,transparent); }
-.skill-station:hover h3,.skill-station:hover > div > svg { color:var(--skill-accent); }
+.skill-station:hover,.skill-station:focus-within,.skill-station:active { border-color:var(--skill-accent); background:linear-gradient(140deg,color-mix(in srgb,var(--skill-accent) 22%,rgba(13,16,30,.62)),rgba(8,11,21,.62)); box-shadow:0 22px 56px color-mix(in srgb,var(--skill-accent) 32%,transparent), inset 0 0 42px color-mix(in srgb,var(--skill-accent) 14%,transparent); }
+.skill-station:hover h3,.skill-station:focus-within h3,.skill-station:hover > div > svg,.skill-station:focus-within > div > svg { color:var(--skill-accent); }
 .skill-station .chip:hover,.skill-station .chip[data-active="true"] { border-color:var(--skill-accent); color:var(--skill-accent); box-shadow:0 0 16px color-mix(in srgb,var(--skill-accent) 20%,transparent); }
 .skill-station::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0; background:radial-gradient(ellipse at 18% 0%,color-mix(in srgb,var(--skill-accent) 28%,transparent),transparent 62%); transition:opacity .3s ease; }
 .skill-station::after { content:""; position:absolute; z-index:2; inset:-30% auto -30% -70%; width:46%; pointer-events:none; transform:rotate(18deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),color-mix(in srgb,var(--skill-accent) 30%,transparent),transparent); transition:left .7s cubic-bezier(.2,.8,.2,1); }
-.skill-station:hover::before { opacity:1; }
-.skill-station:hover::after { left:140%; }
+.skill-station:hover::before,.skill-station:focus-within::before,.skill-station:active::before { opacity:1; }
+.skill-station:hover::after,.skill-station:focus-within::after,.skill-station:active::after { left:140%; }
 @media (prefers-reduced-motion: reduce) { .atmosphere-fireflies { animation:none; } .skill-station,.skill-station::after { transition:none; } }
 /* Avoid repeated backdrop sampling across the many portfolio cards. */
-.glass, #journey .journey-card { background-color: rgba(12, 14, 28, .58); border-color: rgba(215, 198, 255, .16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.glass, #journey .journey-card { background-color: rgba(20, 17, 38, .42); border-color: rgba(215, 198, 255, .2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 1px rgba(255,255,255,.055), 0 18px 55px rgba(0,0,0,.2); }
 #journey .journey-track li { --journey-accent: #facc65; --journey-rgb: 250, 204, 101; }
 #journey .journey-track li:nth-child(even) { --journey-accent: #67e8f9; --journey-rgb: 103, 232, 249; }
 #journey .journey-card h3 { color: var(--journey-accent); }
