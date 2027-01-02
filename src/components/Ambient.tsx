@@ -6,14 +6,14 @@ export function Ambient() {
       <div className="atmosphere-stars" />
       <div className="atmosphere-fireflies" />
       <div className="atmosphere-bubbles" aria-hidden="true">
-        {Array.from({ length: 10 }, (_, index) => (
+        {Array.from({ length: 14 }, (_, index) => (
           <span
             key={index}
             style={{
               "--bubble-x": `${5 + ((index * 37) % 90)}%`,
-              "--bubble-size": `${14 + ((index * 17) % 30)}px`,
-              "--bubble-duration": `${17 + ((index * 7) % 16)}s`,
-              "--bubble-delay": `${-((index * 5) % 25)}s`,
+              "--bubble-size": `${4 + ((index * 3) % 7)}px`,
+              "--bubble-duration": `${6 + ((index * 3) % 6)}s`,
+              "--bubble-delay": `${-((index * 2) % 11)}s`,
             } as React.CSSProperties}
           />
         ))}
