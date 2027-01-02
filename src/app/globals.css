@@ -895,6 +895,30 @@ main { overflow-x: clip; }
     radial-gradient(1px 1px at 53% 42%, #94a3b8, transparent);
   background-size: 330px 270px, 410px 340px, 520px 390px, 290px 310px, 370px 430px;
 }
+.portfolio-atmosphere::before,
+.portfolio-atmosphere::after {
+  content: "";
+  position: absolute;
+  width: 38vmin;
+  height: 38vmin;
+  min-width: 180px;
+  min-height: 180px;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: .22;
+  background: radial-gradient(circle at 35% 30%, rgba(216, 180, 254, .48), rgba(139, 92, 246, .14) 48%, transparent 72%);
+  animation: bubble-drift 28s ease-in-out infinite alternate;
+}
+.portfolio-atmosphere::before { left: -10vmin; top: 18%; }
+.portfolio-atmosphere::after { right: -12vmin; top: 58%; width: 30vmin; height: 30vmin; animation-delay: -13s; background: radial-gradient(circle at 35% 30%, rgba(103, 232, 249, .3), rgba(139, 92, 246, .12) 48%, transparent 72%); }
+@keyframes bubble-drift { from { transform: translate3d(0, 4vh, 0) scale(.88); } to { transform: translate3d(7vw, -5vh, 0) scale(1.12); } }
+.portfolio-nav { border-radius: 0 0 18px 18px; }
+.portfolio-nav .nav-link { position: relative; padding-block: .55rem; font-weight: 550; letter-spacing: .015em; }
+.portfolio-nav .nav-link::after { content: ""; position: absolute; left: 50%; right: 50%; bottom: .15rem; height: 2px; border-radius: 99px; background: linear-gradient(90deg, #c084fc, #67e8f9); box-shadow: 0 0 12px rgba(192,132,252,.6); transition: left .24s ease, right .24s ease; }
+.portfolio-nav .nav-link:hover::after, .portfolio-nav .nav-link:focus-visible::after { left: 0; right: 0; }
+.mobile-menu-link { color: #e9d5ff; border-image: linear-gradient(90deg, rgba(192,132,252,.28), rgba(103,232,249,.1)) 1; transition: color .2s, padding-left .25s, text-shadow .25s; }
+.mobile-menu-link:hover, .mobile-menu-link:focus-visible { color: #fff; padding-left: .5rem; text-shadow: 0 0 24px rgba(192,132,252,.6); }
+@media (prefers-reduced-motion: reduce) { .portfolio-atmosphere::before, .portfolio-atmosphere::after { animation: none; } }
 /* Avoid repeated backdrop sampling across the many portfolio cards. */
 .glass, #journey .journey-card { backdrop-filter: none; }
 #journey .journey-track li { --journey-accent: #facc65; --journey-rgb: 250, 204, 101; }

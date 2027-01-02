@@ -28,7 +28,7 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-40">
       <div
-        className={`mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 transition sm:px-8 ${
+        className={`portfolio-nav mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 transition sm:px-8 ${
           scrolled ? "border-b border-white/5 bg-[#050508]/75 backdrop-blur-xl" : ""
         }`}
       >
@@ -45,7 +45,7 @@ export function Navbar() {
             <Link
               key={item.id}
               href={`/#${item.id}`}
-              className="text-[13px] text-gray-400 transition hover:text-white"
+              className="nav-link text-[13px] text-gray-400 transition hover:text-white"
             >
               {item.label}
             </Link>
@@ -87,7 +87,7 @@ export function Navbar() {
                 key={item.id}
                 href={`/#${item.id}`}
                 onClick={() => setOpen(false)}
-                className="display border-b border-white/5 py-4 text-3xl font-bold tracking-tight"
+                className="mobile-menu-link display border-b border-white/5 py-4 text-3xl font-bold tracking-tight"
               >
                 {item.label}
               </Link>
