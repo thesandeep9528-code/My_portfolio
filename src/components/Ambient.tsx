@@ -12,7 +12,7 @@ export function Ambient() {
             style={{
               "--bubble-x": `${5 + ((index * 37) % 90)}%`,
               "--bubble-size": `${5 + ((index * 3) % 7)}px`,
-              "--bubble-duration": `${5 + ((index * 3) % 6)}s`,
+              "--bubble-duration": `${11 + ((index * 4) % 8)}s`,
               "--bubble-delay": `${-((index * 2) % 11)}s`,
             } as React.CSSProperties}
           />
