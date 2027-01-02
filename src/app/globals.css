@@ -1009,3 +1009,19 @@ main { overflow-x: clip; }
   #coding-universe .universe-card { padding: 1.65rem; }
   #contact .glass { padding: 1.6rem; }
 }
+
+#contact .section-title { text-shadow: 0 0 28px rgba(192,132,252,.28), 0 0 48px rgba(103,232,249,.12); }
+#contact > .mx-auto.mt-12 > .glass { position:relative; border:1px solid rgba(192,132,252,.34); box-shadow:0 0 0 1px rgba(103,232,249,.08),0 18px 60px rgba(82,48,150,.2),inset 0 1px rgba(255,255,255,.08); }
+#contact > .mx-auto.mt-12 > .glass::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none; background:linear-gradient(115deg,rgba(192,132,252,.7),transparent 28%,rgba(103,232,249,.55) 58%,transparent 82%,rgba(192,132,252,.6)); background-size:220% 220%; animation:contact-border-glow 7s linear infinite; mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); mask-composite:exclude; }
+@keyframes contact-border-glow { to { background-position:220% 0; } }
+#contact .glass > div:first-child a { position:relative; overflow:hidden; border-color:rgba(192,132,252,.28); background:linear-gradient(130deg,rgba(139,92,246,.09),rgba(6,182,212,.035)); box-shadow:inset 0 1px rgba(255,255,255,.035); transition:border-color .25s,box-shadow .3s,transform .3s,background .3s; }
+#contact .glass > div:first-child a::after { content:""; position:absolute; inset:-60% auto -60% -80%; width:45%; transform:rotate(18deg); pointer-events:none; background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),rgba(192,132,252,.22),transparent); transition:left .65s cubic-bezier(.2,.8,.2,1); }
+#contact .glass > div:first-child a:hover,#contact .glass > div:first-child a:focus-visible { transform:translateY(-3px); border-color:rgba(192,132,252,.75); box-shadow:0 0 24px rgba(139,92,246,.2),inset 0 0 20px rgba(103,232,249,.06); background:linear-gradient(130deg,rgba(139,92,246,.18),rgba(6,182,212,.08)); }
+#contact .glass > div:first-child a:hover::after,#contact .glass > div:first-child a:focus-visible::after { left:145%; }
+#contact .glass > div:first-child a span span:first-child { color:#f3e8ff; text-shadow:0 0 14px rgba(192,132,252,.28); }
+#contact .glass > div:first-child a:hover span span:first-child { color:#fff; text-shadow:0 0 18px rgba(192,132,252,.7),0 0 28px rgba(103,232,249,.25); }
+#contact .field { border-color:rgba(192,132,252,.28); background:rgba(10,12,25,.48); box-shadow:inset 0 1px rgba(255,255,255,.035); transition:border-color .25s,box-shadow .3s,background .3s; }
+#contact .field:hover { border-color:rgba(103,232,249,.56); box-shadow:0 0 16px rgba(103,232,249,.12); }
+#contact .field:focus { border-color:#c084fc; background:rgba(18,14,34,.78); box-shadow:0 0 0 3px rgba(139,92,246,.17),0 0 24px rgba(139,92,246,.24),inset 0 0 15px rgba(139,92,246,.06); }
+#contact label > span { color:#c4b5fd; text-shadow:0 0 10px rgba(192,132,252,.25); }
+@media (prefers-reduced-motion: reduce) { #contact > .mx-auto.mt-12 > .glass::before { animation:none; } }
