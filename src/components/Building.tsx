@@ -6,7 +6,7 @@ import { Reveal } from "@/components/Reveal";
 
 const nodes = [
   { label: "Agents", x: "12%", y: "28%" },
-  { label: "MCP tools", x: "68%", y: "16%" },
+  { label: "Agentic AI", x: "68%", y: "16%" },
   { label: "Workflow", x: "62%", y: "68%" },
 ];
 
@@ -20,13 +20,13 @@ export function Building() {
         <Reveal>
           <p className="eyebrow">Currently building</p>
           <h2 className="section-title mt-3 text-4xl font-extrabold tracking-[-0.04em] sm:text-6xl">
-            Multi-Agent MCP System
+            Multiagent System
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
-            The latest focus is a multi-agent AI system. It integrates MCP tools and coordinates how those agents work together. This is the edge of the journey — still being explored, and already the project I want people to look at next.
+            My latest project brings multiple AI agents together in a coordinated workflow. I am exploring how agentic systems can divide work, use tools, and move toward a shared result.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/projects/multi-agent-mcp" className="btn-primary">
+            <Link href="/projects/multiagent-system" className="btn-primary">
               View Project
             </Link>
             <Link href="/#projects" className="btn-ghost">
@@ -70,7 +70,7 @@ export function Building() {
 
           <div className="absolute left-1/2 top-1/2 grid h-28 w-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-violet-300/30 bg-[#0b0b14] shadow-[0_0_60px_rgba(139,92,246,0.35)]">
             <div className={reduce ? "" : "orbit-spin absolute inset-1 rounded-full border border-dashed border-cyan-300/30"} />
-            <span className="relative text-sm font-bold tracking-[0.18em]">MCP</span>
+            <span className="relative text-sm font-bold tracking-[0.18em]">AI</span>
           </div>
 
           {nodes.map((node, index) => (

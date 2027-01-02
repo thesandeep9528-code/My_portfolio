@@ -98,7 +98,7 @@ export const skillNotes: Record<string, string> = {
   GitHub: "Where repositories live once a project is ready to share.",
   "VS Code": "My primary editor.",
   Docker: "Container tooling I have learned alongside my projects.",
-  MCP: "Model Context Protocol, in the multi-agent system I am exploring.",
+  MCP: "Model Context Protocol, a tool integration standard I have been exploring.",
 };
 
 export type Project = {
@@ -157,15 +157,15 @@ export const projects: Project[] = [
     live: "https://dist-seven-snowy-18.vercel.app/login",
   },
   {
-    slug: "multi-agent-mcp",
-    name: "Multi-Agent MCP System",
+    slug: "multiagent-system",
+    name: "Multiagent System",
     summary:
-      "A multi-agent AI system integrating MCP tools and coordinated workflows.",
+      "A multi-agent AI project that brings agents together in a coordinated workflow.",
     description:
-      "A multi-agent system I am building around the Model Context Protocol. Agents work with MCP tools inside coordinated workflows, which is the direction I am exploring now.",
-    stack: ["MCP", "Multi-agent", "Coordinated workflows"],
-    github: "",
-    live: "",
+      "Multiagent System explores how multiple AI agents can work together as part of one coordinated workflow.",
+    stack: ["Multi-agent AI", "Agentic workflows"],
+    github: "https://github.com/thesandeep9528-code/Multiagent-system",
+    live: "https://multiagent-system-2setzdljwdr2x4ggkjgg9j.streamlit.app/",
   },
 ];
 
@@ -191,16 +191,12 @@ export const journey = [
     text: "I moved into Generative AI as a practice: large language models, retrieval, prompting, and embeddings — studied so I could build with them.",
   },
   {
-    title: "Building Edusarthi AI",
-    text: "Edusarthi AI was my step into a concrete campus problem: an AI-powered college notice system using RAG, the ChatGPT API, and ChromaDB.",
-  },
-  {
     title: "Developing multiple AI projects",
-    text: "I kept going. Code Reviewer AI, InsightDB, and MockSarthi each take a practical workflow — review, data, and interview practice — and make it intelligent.",
+    text: "I kept going, building practical AI projects for learning, code review, database queries, interview practice, and multi-agent workflows.",
   },
   {
-    title: "Exploring MCP and multi-agent systems",
-    text: "The current chapter is MCP and multi-agent systems: how tools and agents can share one coordinated workflow.",
+    title: "Learning Agentic AI",
+    text: "I have studied Agentic AI, including how AI agents can use tools, make progress through a workflow, and coordinate with other agents.",
   },
 ];
 

@@ -4,7 +4,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { DsaProgress } from "@/components/DsaProgress";
-import { journey } from "@/lib/content";
+import { journey, projects } from "@/lib/content";
 
 export function Journey() {
   const reduce = useReducedMotion();
@@ -46,6 +46,26 @@ export function Journey() {
                 <h3 className="mt-2 text-xl font-bold tracking-tight sm:text-2xl">{step.title}</h3>
                 <p className="mt-3 max-w-3xl leading-relaxed text-gray-400">{step.text}</p>
                 {step.title === "DSA and problem-solving" && <DsaProgress />}
+                {step.title === "Developing multiple AI projects" && (
+                  <div className="journey-project-list mt-5" aria-label="AI projects">
+                    {projects.map((project) => (
+                      <div key={project.slug} className="journey-project-item">
+                        <div className="min-w-0">
+                          <h4 className="font-semibold text-gray-100">{project.name}</h4>
+                          <p className="mt-1 text-sm leading-relaxed text-gray-400">{project.summary}</p>
+                        </div>
+                        <div className="mt-2 flex shrink-0 flex-wrap gap-x-4 gap-y-1 sm:mt-0">
+                          {project.github ? (
+                            <a className="journey-project-link" href={project.github} target="_blank" rel="noreferrer">GitHub</a>
+                          ) : <span className="text-xs text-gray-500">GitHub link pending</span>}
+                          {project.live ? (
+                            <a className="journey-project-link" href={project.live} target="_blank" rel="noreferrer">Live demo</a>
+                          ) : <span className="text-xs text-gray-500">Demo link pending</span>}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </article>
             </motion.li>
           ))}

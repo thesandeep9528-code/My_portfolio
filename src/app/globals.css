@@ -946,6 +946,14 @@ main { overflow-x: clip; }
 #coding-universe > .universe-grid { gap: 1rem; }
 #about .about-path ol > li + li { margin-top: 1rem; }
 #journey .journey-track ol > li + li { margin-top: 1.25rem; }
+.journey-project-list { overflow: hidden; border: 1px solid rgba(250, 204, 101, .2); border-radius: 14px; background: rgba(4, 8, 18, .5); }
+.journey-project-item { padding: .85rem .95rem; }
+.journey-project-item + .journey-project-item { border-top: 1px solid rgba(255, 255, 255, .08); }
+.journey-project-link { color: #67e8f9; font-size: .75rem; font-weight: 650; transition: color .2s ease; }
+.journey-project-link:hover { color: #facc65; }
+@media (min-width: 640px) {
+  .journey-project-item { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+}
 
 @media (min-width: 640px) {
   #projects .project-card { padding: 1.8rem; }
