@@ -90,8 +90,8 @@ export const skillNotes: Record<string, string> = {
   Embeddings: "Turning text into vectors that can be searched and compared.",
   LangChain: "A framework I use while composing LLM applications.",
   LangGraph: "For shaping LLM workflows as graphs.",
-  Streamlit: "The frontend of Code Reviewer AI.",
-  FastAPI: "The backend of Code Reviewer AI.",
+  Streamlit: "A framework for building interactive interfaces for AI applications.",
+  FastAPI: "A Python framework for building API backends.",
   PostgreSQL: "The relational database I have learned and used.",
   ChromaDB: "The vector database used in Edusarthi AI.",
   Git: "Version control for the projects I build.",
@@ -122,17 +122,6 @@ export const projects: Project[] = [
     stack: ["RAG", "ChatGPT API", "ChromaDB"],
     github: "https://github.com/thesandeep9528-code/Pdf-RAG-project",
     live: "https://pdf-rag-project-esopyklerxexjq5luzrappq.streamlit.app/",
-  },
-  {
-    slug: "code-reviewer-ai",
-    name: "Code Reviewer AI",
-    summary:
-      "AI-powered code review and correction platform with a FastAPI backend and a Streamlit frontend.",
-    description:
-      "Code Reviewer AI is a platform for reviewing and correcting code with AI. The interface is built in Streamlit and the backend is FastAPI.",
-    stack: ["FastAPI", "Streamlit"],
-    github: "",
-    live: "",
   },
   {
     slug: "insightdb",
@@ -192,11 +181,15 @@ export const journey = [
   },
   {
     title: "Developing multiple AI projects",
-    text: "I kept going, building practical AI projects for learning, code review, database queries, interview practice, and multi-agent workflows.",
+    text: "I kept going, building practical AI projects for campus learning, database queries, interview practice, and multi-agent workflows.",
   },
   {
     title: "Learning Agentic AI",
     text: "I have studied Agentic AI, including how AI agents can use tools, make progress through a workflow, and coordinate with other agents.",
+  },
+  {
+    title: "Exploring MCP and multi-agent systems",
+    text: "I am exploring the Model Context Protocol and multi-agent systems: how agents can connect to tools and coordinate work through a shared workflow.",
   },
 ];
 
@@ -215,7 +208,7 @@ export const experience: Experience[] = [
     points: [
       "Building practical Generative AI applications using Python and Large Language Models.",
       "Developing RAG-based applications using embeddings, vector databases and LLMs.",
-      "Building AI-powered products including Edusarthi AI, MockSarthi, Code Reviewer AI and InsightDB.",
+      "Building AI-powered products including Edusarthi AI, MockSarthi, InsightDB and Multiagent System.",
       "Working with Streamlit, FastAPI, Python, PostgreSQL and ChromaDB.",
       "Exploring MCP and multi-agent architectures.",
     ],

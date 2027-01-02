@@ -29,7 +29,7 @@ export function Projects() {
       <SectionHeading
         eyebrow="Featured projects"
         title="Work with a real problem behind it."
-        subtitle="Five Generative AI projects. Each card stays inside what the project actually does."
+        subtitle="Four Generative AI projects. Each card stays inside what the project actually does."
       />
 
       <div className="mt-14 space-y-5">

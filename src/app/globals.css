@@ -392,7 +392,8 @@ button {
 .project-card:hover::before { opacity: 1; }
 .project-card { will-change: transform, opacity; }
 .project-entry {
-  width: 100%;
+  width: min(94%, 72rem);
+  margin-inline: auto;
   opacity: 0;
   transform: translate3d(calc(var(--project-side) * 64vw), 84px, 0) scale(.76) rotate(calc(var(--project-side) * 8deg));
   transition: opacity .24s ease, transform 1.05s cubic-bezier(.34, 1.56, .64, 1);
@@ -409,6 +410,9 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .project-card, .project-entry { will-change: auto; }
   .project-entry { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 639px) {
+  .project-entry { width: 100%; }
 }
 
 @keyframes portrait-rotate { to { transform: rotate(360deg); } }
