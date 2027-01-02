@@ -188,6 +188,10 @@ export const journey = [
     text: "I have studied Agentic AI, including how AI agents can use tools, make progress through a workflow, and coordinate with other agents.",
   },
   {
+    title: "Learning AI System Design",
+    text: "I am learning to plan reliable AI systems: RAG architectures and LLM pipelines, agent workflow design, evaluation and guardrails, plus how to track latency and token usage.",
+  },
+  {
     title: "Exploring MCP and multi-agent systems",
     text: "I am exploring the Model Context Protocol and multi-agent systems: how agents can connect to tools and coordinate work through a shared workflow.",
   },
